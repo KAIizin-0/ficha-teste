@@ -1,0 +1,32 @@
+[
+  {
+    "id": "corpo",
+    "name": "Corpo",
+    "icon": "💪",
+    "description": "Força bruta, resistência física, porte atlético."
+  },
+  {
+    "id": "agilidade",
+    "name": "Agilidade",
+    "icon": "🏃",
+    "description": "Reflexos, pontaria, esquiva."
+  },
+  {
+    "id": "intelecto",
+    "name": "Intelecto",
+    "icon": "🧠",
+    "description": "Percepção, investigação, tecnologia, tática."
+  },
+  {
+    "id": "vontade",
+    "name": "Vontade",
+    "icon": "🧘",
+    "description": "Determinação, resistência, carisma, empatia."
+  },
+  {
+    "id": "eter",
+    "name": "Éter",
+    "icon": "⚡",
+    "description": "Poder espiritual/energético, controle de habilidades."
+  }
+]

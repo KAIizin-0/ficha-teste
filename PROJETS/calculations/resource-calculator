@@ -1,0 +1,54 @@
+// calculations/resource-calculator.js
+
+/**
+ * Calcula Vida Baseada no atributo Corpo
+ * Regra: Base 12. Corpo 2 = +2. Corpo 3 = +4.
+ */
+export function calculateLife(corpoValue) {
+  let life = 12;
+  if (corpoValue === 2) life += 2;
+  if (corpoValue === 3) life += 4;
+  return life;
+}
+
+/**
+ * Calcula Reserva de Éter
+ * Regra: Base 7. Éter(Attr) 2 = +2. Éter(Attr) 3 = +4.
+ * Bônus Intelecto: Intelecto 2 = +1 Éter.
+ */
+export function calculateEther(etherValue, intelectoValue) {
+  let ether = 7;
+  
+  // Bônus do próprio atributo Éter
+  if (etherValue === 2) ether += 2;
+  if (etherValue === 3) ether += 4;
+  
+  // Bônus de Inteligência (Arquivo 004)
+  if (intelectoValue === 2) ether += 1;
+  
+  return ether;
+}
+
+/**
+ * Calcula Ações de Combate
+ * Regra: Base 2 Padrão + 1 Movimento.
+ * Agilidade 2 = +1 Movimento.
+ * Agilidade 3 = +1 Ação Padrão.
+ */
+export function calculateActions(agilidadeValue) {
+  let standardActions = 2;
+  let movementActions = 1;
+  
+  if (agilidadeValue === 2) movementActions += 1;
+  if (agilidadeValue === 3) standardActions += 1;
+  
+  return { standard: standardActions, movement: movementActions };
+}
+
+/**
+ * Calcula Modificadores de Teste (Vontade)
+ * Regra: +1 em testes de resistência/corrupção por ponto de Vontade.
+ */
+export function calculateWillpowerBonus(vontadeValue) {
+  return vontadeValue; 
+}

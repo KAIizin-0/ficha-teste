@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criação de Agente - Sistema RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1>🔮 PROTOCOLO DE CRIAÇÃO</h1>
+        <p>ARQUIVO - 001 // DEFINIÇÃO DE PERSONAGEM</p>
+      </div>
+    </header>
+
+    <!-- Navegação por Abas (3 ABAS) -->
+    <nav class="tab-navigation">
+      <button class="tab-btn active" onclick="openTab('tab-identificacao')" data-tab="tab-identificacao">
+        <span class="tab-icon">📋</span>
+        <span class="tab-text">Identificação</span>
+      </button>
+      <button class="tab-btn" onclick="openTab('tab-atributos')" data-tab="tab-atributos">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-text">Atributos</span>
+      </button>
+      <button class="tab-btn" onclick="openTab('tab-classes')" data-tab="tab-classes">
+        <span class="tab-icon">🎭</span>
+        <span class="tab-text">Classes</span>
+      </button>
+    </nav>
+
+    <!-- Conteúdo das Abas -->
+    <main class="tab-content">
+      
+      <!-- ABA 1: IDENTIFICAÇÃO -->
+      <div class="tab-panel active" id="tab-identificacao">
+        <div class="panel-header">
+          <h2>📋 Identificação do Agente</h2>
+          <p>Preencha os dados pessoais do seu personagem</p>
+        </div>
+        
+        <div class="panel-body">
+          <div class="profile-section">
+            <!-- Upload de Imagem -->
+            <div class="profile-upload">
+              <div class="profile-preview" id="profilePreview">
+                <span class="preview-placeholder">👤</span>
+                <img id="profileImage" src="" alt="Perfil" style="display: none;">
+              </div>
+              <label for="profileUpload" class="btn-upload">
+                📷 Carregar Imagem
+              </label>
+              <input type="file" id="profileUpload" accept="image/*" onchange="previewImage(event)" style="display: none;">
+              <button class="btn-remove-image" onclick="removeImage()" id="btnRemoveImage" style="display: none;">🗑️ Remover</button>
+            </div>
+
+            <!-- Campos de Texto -->
+            <div class="profile-fields">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nome do Personagem</label>
+                  <input type="text" id="charName" placeholder="Codinome ou Nome Real">
+                </div>
+                <div class="form-group">
+                  <label>Idade</label>
+                  <input type="number" id="charAge" placeholder="Ex: 28" min="0" max="150">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Altura (cm)</label>
+                  <input type="number" id="charHeight" placeholder="Ex: 175" min="0" max="300">
+                </div>
+                <div class="form-group">
+                  <label>Peso (kg)</label>
+                  <input type="number" id="charWeight" placeholder="Ex: 70" min="0" max="500">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Conceito</label>
+                <input type="text" id="charConcept" placeholder="Ex: Soldado Cibernético, Hacker Fantasma...">
+              </div>
+
+              <div class="form-group">
+                <label>Motivação</label>
+                <textarea id="charMotivation" rows="3" placeholder="O que leva seu personagem a lutar?"></textarea>
+              </div>
+            </div>
+          </div>
+          
+          <div class="tab-actions">
+            <button class="btn-next" onclick="openTab('tab-atributos')">PRÓXIMO: ATRIBUTOS ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 2: ATRIBUTOS -->
+      <div class="tab-panel" id="tab-atributos">
+        <div class="panel-header">
+          <h2>⚡ Atributos Fundamentais</h2>
+          <p>Distribua pontos de 0 a 3 em cada atributo</p>
+        </div>
+        
+        <div class="panel-body">
+          <!-- CONTADOR DE PONTOS -->
+          <div class="points-counter">
+            <span class="points-label">PONTOS DISPONÍVEIS:</span>
+            <span class="points-value" id="pointsRemaining">4</span>
+          </div>
+          
+          <div class="attributes-grid">
+            <!-- CORPO -->
+            <div class="attr-card">
+              <div class="attr-icon">💪</div>
+              <div class="attr-name">CORPO</div>
+              <div class="attr-short">FOR</div>
+              <div class="attr-value" id="val-corpo">1</div>
+              <div class="attr-buttons">
+                <button class="btn-attr" onclick="changeAttribute('corpo', -1)">−</button>
+                <button class="btn-attr" onclick="changeAttribute('corpo', 1)">+</button>
+              </div>
+            </div>
+
+            <!-- AGILIDADE -->
+            <div class="attr-card">
+              <div class="attr-icon">🏃</div>
+              <div class="attr-name">AGILIDADE</div>
+              <div class="attr-short">AGI</div>
+              <div class="attr-value" id="val-agilidade">1</div>
+              <div class="attr-buttons">
+                <button class="btn-attr" onclick="changeAttribute('agilidade', -1)">−</button>
+                <button class="btn-attr" onclick="changeAttribute('agilidade', 1)">+</button>
+              </div>
+            </div>
+
+            <!-- INTELECTO -->
+            <div class="attr-card">
+              <div class="attr-icon">🧠</div>
+              <div class="attr-name">INTELECTO</div>
+              <div class="attr-short">INT</div>
+              <div class="attr-value" id="val-intelecto">1</div>
+              <div class="attr-buttons">
+                <button class="btn-attr" onclick="changeAttribute('intelecto', -1)">−</button>
+                <button class="btn-attr" onclick="changeAttribute('intelecto', 1)">+</button>
+              </div>
+            </div>
+
+            <!-- VONTADE -->
+            <div class="attr-card">
+              <div class="attr-icon">🧘</div>
+              <div class="attr-name">VONTADE</div>
+              <div class="attr-short">VON</div>
+              <div class="attr-value" id="val-vontade">1</div>
+              <div class="attr-buttons">
+                <button class="btn-attr" onclick="changeAttribute('vontade', -1)">−</button>
+                <button class="btn-attr" onclick="changeAttribute('vontade', 1)">+</button>
+              </div>
+            </div>
+
+            <!-- ÉTER -->
+            <div class="attr-card">
+              <div class="attr-icon">⚡</div>
+              <div class="attr-name">ÉTER</div>
+              <div class="attr-short">ÉTR</div>
+              <div class="attr-value" id="val-eter">1</div>
+              <div class="attr-buttons">
+                <button class="btn-attr" onclick="changeAttribute('eter', -1)">−</button>
+                <button class="btn-attr" onclick="changeAttribute('eter', 1)">+</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="tab-actions">
+            <button class="btn-prev" onclick="openTab('tab-identificacao')">◀ VOLTAR</button>
+            <button class="btn-next" onclick="openTab('tab-classes')">PRÓXIMO: CLASSES ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: CLASSES (CHARACTER SELECT) -->
+      <div class="tab-panel" id="tab-classes">
+        <div class="panel-header">
+          <h2>🎭 Selecione Sua Classe</h2>
+          <p>Escolha sua classe e 2 talentos únicos</p>
+        </div>
+        
+        <div class="panel-body class-select-body">
+          
+          <!-- Character Select Container -->
+          <div class="character-select-container">
+            
+            <!-- Character Display (Grande) -->
+            <div class="character-display">
+              <div class="character-art">
+                <img id="classArtImage" src="assets/images/vanguarda.png" alt="Classe" onerror="this.src='https://via.placeholder.com/400x500/6600cc/ffffff?text=CLASSE'">
+              </div>
+              <div class="character-info-panel">
+                <h1 class="class-name-large" id="classDisplayName">VANGUARDA</h1>
+                <p class="class-desc-large" id="classDisplayDesc">Guerreiro implacável que avança na linha de frente com força bruta.</p>
+                
+                <div class="class-stats-display">
+                  <div class="stat-bar">
+                    <span class="stat-bar-label">DEFESA</span>
+                    <div class="stat-bar-fill" id="classDefenseBar" style="width: 55%;"></div>
+                    <span class="stat-bar-value" id="classDefenseValue">11</span>
+                  </div>
+                  <div class="stat-bar">
+                    <span class="stat-bar-label">VIDA</span>
+                    <div class="stat-bar-fill life" id="classLifeBar" style="width: 70%;"></div>
+                    <span class="stat-bar-value" id="classLifeValue">+5</span>
+                  </div>
+                  <div class="stat-bar">
+                    <span class="stat-bar-label">ÉTER</span>
+                    <div class="stat-bar-fill ether" id="classEtherBar" style="width: 40%;"></div>
+                    <span class="stat-bar-value" id="classEtherValue">+1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Character Portraits (Seleção) -->
+            <div class="character-portraits">
+              <button class="portrait-btn active" onclick="selectClassDisplay('vanguarda')" data-class="vanguarda">
+                <img src="assets/images/vanguarda.png" alt="Vanguarda" onerror="this.src='https://via.placeholder.com/80x80/6600cc/ffffff?text=V'">
+                <div class="portrait-overlay"></div>
+              </button>
+              <button class="portrait-btn" onclick="selectClassDisplay('atirador')" data-class="atirador">
+                <img src="assets/images/atirador.png" alt="Atirador" onerror="this.src='https://via.placeholder.com/80x80/6600cc/ffffff?text=A'">
+                <div class="portrait-overlay"></div>
+              </button>
+              <button class="portrait-btn" onclick="selectClassDisplay('canalizador')" data-class="canalizador">
+                <img src="assets/images/canalizador.png" alt="Canalizador" onerror="this.src='https://via.placeholder.com/80x80/6600cc/ffffff?text=C'">
+                <div class="portrait-overlay"></div>
+              </button>
+              <button class="portrait-btn" onclick="selectClassDisplay('especialista')" data-class="especialista">
+                <img src="assets/images/especialista.png" alt="Especialista" onerror="this.src='https://via.placeholder.com/80x80/6600cc/ffffff?text=E'">
+                <div class="portrait-overlay"></div>
+              </button>
+            </div>
+            
+            <!-- Talent Selection -->
+            <div class="talent-selection-panel">
+              <div class="talent-header">
+                <h3>⭐ TALENTOS ÚNICOS</h3>
+                <div class="talent-counter">
+                  <span id="talentsSelected">0</span> / 2 SELECIONADOS
+                </div>
+              </div>
+              
+              <div class="talents-grid-select" id="talentsGrid">
+                <!-- Preenchido via JavaScript -->
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Selected Class Display -->
+          <div class="selected-class-display" id="selectedClassDisplay" style="display: none;">
+            <div class="selected-badge">
+              <span class="badge-icon">✅</span>
+              <span class="badge-text">CLASSE:</span>
+              <span class="badge-class" id="selectedClassName">VANGUARDA</span>
+              <span class="talents-confirmed" id="talentsConfirmed">(0/2 talentos)</span>
+              <button class="badge-change" onclick="changeClass()">🔄 Trocar</button>
+            </div>
+          </div>
+          
+          <div class="tab-actions">
+            <button class="btn-prev" onclick="openTab('tab-atributos')">◀ VOLTAR</button>
+            <button class="btn-finalize" onclick="showResources()">📊 VER RESUMO FINAL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELA FINAL: RESUMO DE RECURSOS -->
+      <div class="tab-panel" id="tab-recursos-final">
+        <div class="panel-header summary-header">
+          <h2>📊 Resumo do Personagem</h2>
+          <p>Visão geral completa do seu agente</p>
+        </div>
+        
+        <div class="panel-body summary-body">
+          <!-- Perfil Resumo -->
+          <div class="summary-profile">
+            <div class="summary-image">
+              <img id="summaryProfileImage" src="" alt="Perfil" style="display: none;">
+              <span class="summary-placeholder" id="summaryPlaceholder">👤</span>
+            </div>
+            <div class="summary-info">
+              <h3 id="summaryName">--</h3>
+              <p class="summary-concept" id="summaryConcept">--</p>
+              <div class="summary-details">
+                <span class="detail-pill">🎂 <span id="summaryAge">--</span> anos</span>
+                <span class="detail-pill">📏 <span id="summaryHeight">--</span> cm</span>
+                <span class="detail-pill">⚖️ <span id="summaryWeight">--</span> kg</span>
+              </div>
+              <div class="summary-class">
+                <span class="class-badge" id="summaryClass">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atributos Resumo -->
+          <div class="summary-section">
+            <h4>⚡ ATRIBUTOS</h4>
+            <div class="attributes-summary-grid">
+              <div class="attr-summary">
+                <span class="attr-summary-label">CORPO</span>
+                <span class="attr-summary-value" id="summaryCorpo">0</span>
+              </div>
+              <div class="attr-summary">
+                <span class="attr-summary-label">AGILIDADE</span>
+                <span class="attr-summary-value" id="summaryAgilidade">0</span>
+              </div>
+              <div class="attr-summary">
+                <span class="attr-summary-label">INTELECTO</span>
+                <span class="attr-summary-value" id="summaryIntelecto">0</span>
+              </div>
+              <div class="attr-summary">
+                <span class="attr-summary-label">VONTADE</span>
+                <span class="attr-summary-value" id="summaryVontade">0</span>
+              </div>
+              <div class="attr-summary">
+                <span class="attr-summary-label">ÉTER</span>
+                <span class="attr-summary-value" id="summaryEter">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recursos Resumo -->
+          <div class="summary-section">
+            <h4>📈 RECURSOS PRINCIPAIS</h4>
+            <div class="resources-summary-grid">
+              <div class="resource-summary-box life">
+                <div class="res-sum-icon">❤️</div>
+                <div class="res-sum-label">VIDA</div>
+                <div class="res-sum-value" id="summaryLife">0</div>
+              </div>
+              <div class="resource-summary-box ether">
+                <div class="res-sum-icon">⚡</div>
+                <div class="res-sum-label">ÉTER</div>
+                <div class="res-sum-value" id="summaryEther">0</div>
+              </div>
+              <div class="resource-summary-box actions">
+                <div class="res-sum-icon">🎯</div>
+                <div class="res-sum-label">AÇÕES</div>
+                <div class="res-sum-value" id="summaryActions">0</div>
+              </div>
+              <div class="resource-summary-box defense">
+                <div class="res-sum-icon">🛡️</div>
+                <div class="res-sum-label">DEFESA</div>
+                <div class="res-sum-value" id="summaryDefense">0</div>
+              </div>
+              <div class="resource-summary-box corruption">
+                <div class="res-sum-icon">☠️</div>
+                <div class="res-sum-label">CORRUPÇÃO</div>
+                <div class="res-sum-value" id="summaryCorruption">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Talentos Resumo -->
+          <div class="summary-section" id="summaryTalentsSection">
+            <h4>⭐ TALENTOS DA CLASSE</h4>
+            <div class="talents-summary-list" id="summaryTalentsList">
+              <p class="no-selection">Selecione uma classe para ver os talentos</p>
+            </div>
+          </div>
+
+          <!-- Motivação -->
+          <div class="summary-section">
+            <h4>💭 MOTIVAÇÃO</h4>
+            <div class="motivation-box">
+              <p id="summaryMotivation">--</p>
+            </div>
+          </div>
+
+          <div class="tab-actions">
+            <button class="btn-prev" onclick="openTab('tab-classes')">◀ VOLTAR PARA EDIÇÃO</button>
+            <button class="btn-finalize" onclick="finalizeCharacter()">✅ FINALIZAR PROTOCOLO</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

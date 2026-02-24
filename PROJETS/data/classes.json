@@ -1,0 +1,22 @@
+{
+  "vanguarda": {
+    "name": "Vanguarda",
+    "description": "Combatente de linha de frente",
+    "bonus": {}
+  },
+  "atirador": {
+    "name": "Atirador",
+    "description": "Especialista em combate à distância",
+    "bonus": {}
+  },
+  "canalizador": {
+    "name": "Canalizador",
+    "description": "Manipulador de energia e poderes",
+    "bonus": {}
+  },
+  "especialista": {
+    "name": "Especialista",
+    "description": "Mestre em habilidades técnicas",
+    "bonus": {}
+  }
+}
